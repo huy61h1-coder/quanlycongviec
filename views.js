@@ -1,4 +1,4 @@
-import { avatar, badge, button, date, dayKey, empty, esc, icon, isLate, isOnTime, isOpen, labelBar, longDate, options, priorities, progress, roles, statuses } from './ui.js'
+import { avatar, badge, button, date, dayKey, empty, esc, icon, isLate, isOnTime, isOpen, labelBar, longDate, options, priorities, progress, roles, statuses } from './ui.js?v=0720d842eb11'
 
 const day = 86_400_000
 const palette = ['blue', 'purple', 'green', 'orange', 'red']

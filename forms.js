@@ -1,6 +1,6 @@
-import { canManage, canWork } from './domain.js'
-import { avatar, badge, button, date, dateInput, datetime, dayKey, empty, esc, icon, labelBar, money, options, priorities, progress, roles, statuses } from './ui.js'
-import { departmentName, getPerson } from './views.js'
+import { canManage, canWork } from './domain.js?v=0720d842eb11'
+import { avatar, badge, button, date, dateInput, datetime, dayKey, empty, esc, icon, labelBar, money, options, priorities, progress, roles, statuses } from './ui.js?v=0720d842eb11'
+import { departmentName, getPerson } from './views.js?v=0720d842eb11'
 
 export const colors = [['indigo','Chàm'],['blue','Xanh dương'],['violet','Tím'],['green','Xanh lá'],['teal','Xanh ngọc'],['amber','Hổ phách'],['rose','Hồng']]
 export const repeatLabels = [['none','Không lặp'],['daily','Hằng ngày'],['weekly','Hằng tuần'],['monthly','Hằng tháng']]

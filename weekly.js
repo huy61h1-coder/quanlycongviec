@@ -1,5 +1,5 @@
-import { canManage } from './domain.js'
-import { dayKey, esc, normalize } from './ui.js'
+import { canManage } from './domain.js?v=0720d842eb11'
+import { dayKey, esc, normalize } from './ui.js?v=0720d842eb11'
 
 const day = 86_400_000
 

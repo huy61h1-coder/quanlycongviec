@@ -1,13 +1,13 @@
-import { canManage } from './domain.js'
-import { avatar, button, datetime, dayKey, esc, fromInput, icon, isLate, isOpen, normalize, options, roles } from './ui.js'
-import { automationPage, getPerson, metrics, overview, pageHeading, pages, reportsPage, taskPage, teamPage } from './views.js'
-import { departmentEditor, detail, noteEditor, personEditor, taskEditor, templateEditor } from './forms.js'
-import { suggestChecklist, weeklyPanel } from './weekly.js'
+import { canManage } from './domain.js?v=0720d842eb11'
+import { avatar, button, datetime, dayKey, esc, fromInput, icon, isLate, isOpen, normalize, options, roles } from './ui.js?v=0720d842eb11'
+import { automationPage, getPerson, metrics, overview, pageHeading, pages, reportsPage, taskPage, teamPage } from './views.js?v=0720d842eb11'
+import { departmentEditor, detail, noteEditor, personEditor, taskEditor, templateEditor } from './forms.js?v=0720d842eb11'
+import { suggestChecklist, weeklyPanel } from './weekly.js?v=0720d842eb11'
 
 const root = document.querySelector('#app')
 const feedback = document.querySelector('#feedback')
 const browserOnly = document.body.dataset.storage === 'browser'
-const demoModule = browserOnly ? import('./browser-demo.js') : null
+const demoModule = browserOnly ? import('./browser-demo.js?v=0720d842eb11') : null
 const validPages = Object.keys(pages)
 const parsePage = () => validPages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview'
 const initialFilters = () => ({status:'all',department:'all',priority:'all'})
@@ -74,7 +74,7 @@ function taskFilter(task) {
 }
 
 function brand() {
-  return `<button type="button" class="brand" data-page="overview"><span class="brand-mark"><img src="./icon.svg" width="38" height="38" alt=""></span><span><strong>Nhịp Việc</strong><small>QUẢN LÝ CÔNG VIỆC</small></span></button>`
+  return `<button type="button" class="brand" data-page="overview"><span class="brand-mark"><img src="./icon.svg?v=0720d842eb11" width="38" height="38" alt=""></span><span><strong>Nhịp Việc</strong><small>QUẢN LÝ CÔNG VIỆC</small></span></button>`
 }
 
 function navigation() {
@@ -349,7 +349,7 @@ async function notifyBrowser() {
   const worker = await notificationWorker()
   for (const notice of fresh) {
     try {
-      const display = {body:`${notice.text} · ${notice.title}`,icon:new URL('./icon.svg',import.meta.url).href,tag:notice.id,data:{task:notice.task}}
+      const display = {body:`${notice.text} · ${notice.title}`,icon:new URL('./icon.svg?v=0720d842eb11',import.meta.url).href,tag:notice.id,data:{task:notice.task}}
       if (worker) await worker.showNotification('Nhịp Việc',display)
       else {
         const alert = new Notification('Nhịp Việc',display)

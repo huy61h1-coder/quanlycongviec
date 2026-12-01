@@ -1,4 +1,4 @@
-import { deadline, priorities, progress, roles, statuses } from './domain.js'
+import { deadline, priorities, progress, roles, statuses } from './domain.js?v=0720d842eb11'
 
 export { deadline, priorities, progress, roles, statuses }
 

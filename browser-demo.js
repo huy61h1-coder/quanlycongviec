@@ -1,4 +1,4 @@
-import { apply, seed, tick, view } from './domain.js';
+import { apply, seed, tick, view } from './domain.js?v=0720d842eb11';
 
 const namespace = 'nhip-viec-demo:' + new URL('.', import.meta.url).pathname;
 const personKey = namespace + 'persona';
