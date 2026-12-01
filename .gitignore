@@ -1,0 +1,4 @@
+/.data/
+/dist/server/
+/dist/.openai/
+*.tgz
