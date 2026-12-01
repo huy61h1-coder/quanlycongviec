@@ -6,6 +6,8 @@ import { suggestChecklist, weeklyPanel } from './weekly.mjs'
 
 const root = document.querySelector('#app')
 const feedback = document.querySelector('#feedback')
+const browserOnly = document.body.dataset.storage === 'browser'
+const demoModule = browserOnly ? import('./browser-demo.mjs') : null
 const validPages = Object.keys(pages)
 const parsePage = () => validPages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview'
 const initialFilters = () => ({status:'all',department:'all',priority:'all'})
@@ -30,13 +32,14 @@ const store = {
 }
 
 async function api(path, {method='GET',payload,files} = {}) {
+  if (browserOnly) return (await demoModule).demoApi(path,{method,payload,files})
   const response = await fetch(`/api/${path}`,{method,headers:payload ? {'Content-Type':'application/json'} : undefined,body:files || (payload ? JSON.stringify(payload) : undefined),cache:'no-store'})
   const result = await response.json().catch(() => ({}))
   if (!response.ok) throw Object.assign(new Error(result.error || 'Không thể kết nối đến ứng dụng.'),{status:response.status})
   return result
 }
 
-function accept(data) { state = {...data,mode:session.mode} }
+function accept(data) { state = {...data,mode:session.mode,browserOnly} }
 
 function toast(message, error = false) {
   const element = document.createElement('div')
@@ -71,7 +74,7 @@ function taskFilter(task) {
 }
 
 function brand() {
-  return `<button type="button" class="brand" data-page="overview"><span class="brand-mark"><img src="/icon.svg" width="38" height="38" alt=""></span><span><strong>Nhịp Việc</strong><small>QUẢN LÝ CÔNG VIỆC</small></span></button>`
+  return `<button type="button" class="brand" data-page="overview"><span class="brand-mark"><img src="./icon.svg" width="38" height="38" alt=""></span><span><strong>Nhịp Việc</strong><small>QUẢN LÝ CÔNG VIỆC</small></span></button>`
 }
 
 function navigation() {
@@ -80,7 +83,7 @@ function navigation() {
 }
 
 function sidebar() {
-  return `<aside class="sidebar">${brand()}<nav class="navigation" aria-label="Điều hướng chính">${navigation()}</nav><div class="sidebar-footer">${session.mode === 'demo' ? `<button type="button" class="workspace-card" data-toggle="profile"><span class="workspace-icon">${icon('layers',17)}</span><span><strong>Không gian mẫu</strong><small>Đổi vai trò để trải nghiệm</small></span></button>` : ''}<button type="button" class="profile" data-toggle="profile" aria-expanded="${popup === 'profile'}">${avatar(state.actor)}<span><strong>${esc(state.actor.name)}</strong><small>${esc(roles[state.actor.role])}</small></span>${icon('down',15)}</button></div>${popup === 'profile' ? profilePopup() : ''}</aside>`
+  return `<aside class="sidebar">${brand()}<nav class="navigation" aria-label="Điều hướng chính">${navigation()}</nav><div class="sidebar-footer">${session.mode === 'demo' ? `<button type="button" class="workspace-card" data-toggle="profile"><span class="workspace-icon">${icon('layers',17)}</span><span><strong>Không gian mẫu</strong><small>${browserOnly ? 'Dữ liệu lưu trong trình duyệt' : 'Đổi vai trò để trải nghiệm'}</small></span></button>` : ''}<button type="button" class="profile" data-toggle="profile" aria-expanded="${popup === 'profile'}">${avatar(state.actor)}<span><strong>${esc(state.actor.name)}</strong><small>${esc(roles[state.actor.role])}</small></span>${icon('down',15)}</button></div>${popup === 'profile' ? profilePopup() : ''}</aside>`
 }
 
 function profilePopup() {
@@ -332,7 +335,7 @@ function readNotices(ids) {
 async function notificationWorker() {
   if (!('serviceWorker' in navigator)) return null
   try {
-    const worker = await navigator.serviceWorker.register('/notify-sw.js')
+    const worker = await navigator.serviceWorker.register(new URL('./notify-sw.js',import.meta.url))
     return worker.active ? worker : null
   } catch { return null }
 }
@@ -346,7 +349,7 @@ async function notifyBrowser() {
   const worker = await notificationWorker()
   for (const notice of fresh) {
     try {
-      const display = {body:`${notice.text} · ${notice.title}`,icon:'/icon.svg',tag:notice.id,data:{task:notice.task}}
+      const display = {body:`${notice.text} · ${notice.title}`,icon:new URL('./icon.svg',import.meta.url).href,tag:notice.id,data:{task:notice.task}}
       if (worker) await worker.showNotification('Nhịp Việc',display)
       else {
         const alert = new Notification('Nhịp Việc',display)
@@ -419,6 +422,22 @@ root.addEventListener('submit',event => {
 })
 
 root.addEventListener('click',event => {
+  const attachmentLink = event.target.closest('[data-browser-download]')
+  if (attachmentLink) {
+    event.preventDefault()
+    return perform(async () => {
+      const task = activeTask()
+      const attachment = task?.attachments.find(item => item.id === attachmentLink.dataset.browserDownload)
+      if (!attachment) return
+      const blob = await (await demoModule).demoAttachment(task.id,attachment.id)
+      const href = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = href
+      link.download = attachment.name
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(href),5000)
+    })
+  }
   const target = event.target.closest('button, [data-task], [data-dismiss]')
   if (!target) return
   const d = target.dataset

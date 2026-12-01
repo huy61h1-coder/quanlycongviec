@@ -2,6 +2,12 @@
 
 Ứng dụng web tiếng Việt để quản lý công việc, phòng ban và nghiệm thu. Giao diện dùng được trên máy tính và điện thoại.
 
+## Trải nghiệm trên GitHub Pages
+
+[Mở bản trải nghiệm Nhịp Việc](https://huy61h1-coder.github.io/quanlycongviec/). Bản này khởi tạo dữ liệu mẫu và lưu thay đổi cùng tệp đính kèm trong trình duyệt hiện tại. Các thiết bị có dữ liệu riêng.
+
+Chạy `node build-pages.mjs` để tạo trang tĩnh trong `.pages-build/`. Thư mục gốc của nhánh `gh-pages` là nguồn xuất bản. Dùng máy chủ dưới đây để chia sẻ cùng một không gian làm việc cho nhiều người.
+
 ## Chạy trên máy
 
 Mở PowerShell trong thư mục dự án với Node.js 24 trở lên.
