@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!build-pages.mjs
+!deploy/
+!deploy/nginx.conf
+!dist/
+!dist/*.html
+!dist/*.mjs
+!dist/*.js
+!dist/*.css
+!dist/*.svg

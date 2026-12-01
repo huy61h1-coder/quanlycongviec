@@ -8,6 +8,21 @@
 
 Chạy `node build-pages.mjs` để tạo trang tĩnh trong `.pages-build/`. Thư mục gốc của nhánh `gh-pages` là nguồn xuất bản. Dùng máy chủ dưới đây để chia sẻ cùng một không gian làm việc cho nhiều người.
 
+## Triển khai bản trải nghiệm trên tên miền riêng
+
+Nếu nền tảng lấy tệp tĩnh từ GitHub, chọn nhánh `gh-pages` và thư mục gốc `/`. Nhánh này đã có `index.html`, `app.js` và đủ CSS, JavaScript tại thư mục gốc.
+
+Nếu nền tảng build từ nhánh `main`, chọn một trong các cấu hình sau.
+
+| Kiểu triển khai | Cấu hình |
+| --- | --- |
+| Docker | Dùng `Dockerfile` ở thư mục gốc. Cổng nội bộ là `80`. |
+| Tĩnh có bước build | Chạy `node build-pages.mjs` với Node.js 24. Xuất bản thư mục `.pages-build`. |
+
+Nginx cần trả JavaScript cho `/app.js` và CSS cho `/styles.css`. Tệp bị thiếu trả mã `404`. Nếu hai đường dẫn này cùng trả HTML, kiểm tra thư mục xuất bản và quy tắc `try_files`. [Tài liệu Nginx](https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files)
+
+Cấu hình trên dùng dữ liệu mẫu lưu trong trình duyệt. Để dùng tài khoản và dữ liệu chung, chạy `server.mjs` với Node.js 24 và cấu hình reverse proxy tới cổng của tiến trình Node cho cả giao diện lẫn các đường dẫn `/api/*`.
+
 ## Chạy trên máy
 
 Mở PowerShell trong thư mục dự án với Node.js 24 trở lên.
